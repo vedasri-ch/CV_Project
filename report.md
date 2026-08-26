@@ -51,7 +51,7 @@ Each stage has a primary model path and a fallback, so the system remains functi
 
 YOLOv8s is used to detect the `motorcycle` class (COCO class ID 3) in the full input image. For each detected bounding box a 20-pixel padding is added before cropping to ensure full context for the downstream stages. Confidence threshold is set at 0.35 and IoU at 0.45.
 
-YOLOv8s was chosen over the nano variant for better recall on partially occluded motorcycles at the cost of only ~16 MB extra weight, still well within the budget.
+YOLOv8s was chosen over the nano variant for better recall on partially occluded motorcycles at the cost of only ~16 MB extra weight.
 
 ### 3.2 Rider Count and Helmet Detection
 
