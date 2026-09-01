@@ -63,16 +63,6 @@ The custom model is trained to detect two classes within a vehicle crop:
 
 The total rider count is the sum of both classes, and `helmet_violations` is the count of `rider_without_helmet` detections.
 
-**Fallback path (when custom model unavailable):**
-
-The base YOLOv8s model is re-used to detect `person` (COCO class 0) in the full image. Each detected person bounding box is filtered to retain only those with at least 30% intersection-over-person-area with the current vehicle box. For each retained person, the top 28% of the bounding box is cropped as an approximate head region, and a lightweight heuristic classifier (`_has_helmet`) is applied:
-
-1. The head crop is resized to 64×64 and converted to HSV.
-2. If mean brightness of the upper half is below 40 (very dark, likely hair), it is classified as no helmet.
-3. Otherwise, Otsu thresholding is applied and the circularity of the largest contour is computed. Circularity > 0.45 is classified as helmet (helmets are dome-shaped and more circular than an uncovered head).
-
-This heuristic is imperfect but provides a reasonable baseline when no trained model is present.
-
 ### 3.3 License Plate Detection
 
 **Primary path:** Custom YOLOv8n trained on a license plate dataset (~6 MB)
