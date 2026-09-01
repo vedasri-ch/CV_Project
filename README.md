@@ -27,57 +27,6 @@ Detects two-wheeler traffic violations from street images:
 │   └── easyocr/             # Fallback OCR weights
 └── README.md
 ```
-
----
-
-## Setup
-
-### 1. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-> For PaddlePaddle on GPU: replace `paddlepaddle` with `paddlepaddle-gpu` in requirements.txt
-
-### 2. Download / prepare models
-
-```bash
-python download_models.py
-```
-
-This downloads:
-- `yolov8s.pt` (COCO pretrained, ~22MB)
-- PaddleOCR PP-OCRv3 mobile models (~15MB total)
-
-### 3. Train custom models (required for best performance)
-
-#### Helmet/Rider detection model
-
-1. Download a helmet dataset from [Roboflow](https://universe.roboflow.com/search?q=helmet+motorcycle) in YOLO format.
-   - Recommended: "Motorcycle Helmet Detection" dataset
-   - Classes needed: `rider_with_helmet`, `rider_without_helmet`
-
-2. Train:
-```bash
-python train_models.py --task helmet --data path/to/helmet.yaml --epochs 50
-```
-
-3. Output: `./models/helmet_rider.pt`
-
-#### License plate detector
-
-1. Download a license plate dataset from [Roboflow](https://universe.roboflow.com/search?q=license+plate) in YOLO format.
-
-2. Train:
-```bash
-python train_models.py --task lp --data path/to/lp.yaml --epochs 50
-```
-
-3. Output: `./models/lp_detector.pt`
-
----
-
 ## Running
 
 ### Test on a single image
