@@ -153,14 +153,6 @@ Model fusion (`model.fuse()`) is called at load time for all YOLO models, which 
 
 ## 8. Known Failure Cases
 
-**Helmet detection heuristic:**
-The circularity-based heuristic fails when:
-- The rider's helmet is partially occluded (only side visible — non-circular profile)
-- Hair is tightly pulled back and appears high-brightness
-- The head region crop is misaligned due to unusual rider posture (e.g., leaning forward)
-
-The trained `helmet_rider.pt` model handles these cases significantly better by learning from diverse pose and lighting examples.
-
 **License plate OCR:**
 - Severely blurred or motion-smeared plates are hard to recover even after sharpening
 - Plates at steep angles (side-view captures) may not be rectified correctly without a perspective transform step
